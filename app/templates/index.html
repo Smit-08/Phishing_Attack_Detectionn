@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ PhishGuard AI</h1>
+            <p>Real-Time Phishing Detection & Prevention System</p>
+        </header>
+
+        <main>
+            <div class="glass-card">
+                <h2>Analyze URL</h2>
+                <div class="input-group">
+                    <input type="text" id="urlInput" placeholder="Enter URL to scan (e.g., http://example.com/login)">
+                    <button onclick="scanUrl()">Scan Now</button>
+                </div>
+                
+                <div id="resultArea" class="hidden">
+                    <div class="loader hidden" id="loader"></div>
+                    <div id="resultContent">
+                        <h3 id="predictionText">Safe</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" id="scoreFill" style="width: 0%"></div>
+                        </div>
+                        <p>Risk Score: <span id="riskScore">0</span>%</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by XGBoost & Scikit-Learn</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
