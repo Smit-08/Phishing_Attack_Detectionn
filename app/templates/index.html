@@ -4,43 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phishing Detection System</title>
+    <title>PhishGuard AI | SOC Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <div class="container">
-        <header>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
             <h1>🛡️ PhishGuard AI</h1>
-            <p>Real-Time Phishing Detection & Prevention System</p>
-        </header>
+        </div>
 
-        <main>
+        <div class="sidebar-section">
+            <h3>Recent Scans</h3>
+            <div id="historyList">
+                <!-- Populated by script.js -->
+                <p class="muted">No recent scans</p>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>System Status</h3>
+            <div class="history-item">
+                <span class="muted">Model: XGBoost v2</span>
+                <span class="history-badge legitimate">Active</span>
+            </div>
+            <div class="history-item">
+                <span class="muted">Threat Intel</span>
+                <span class="history-badge legitimate">Live</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <section class="scanner-section">
             <div class="glass-card">
-                <h2>Analyze URL</h2>
-                <div class="input-group">
-                    <input type="text" id="urlInput" placeholder="Enter URL to scan (e.g., http://example.com/login)">
-                    <button onclick="scanUrl()">Scan Now</button>
+                <div class="scanner-header">
+                    <h2>URL Threat Analysis</h2>
+                    <p class="muted">Enter a URL to identify phishing attempts using our AI-powered analytical engine.</p>
                 </div>
 
+                <div class="input-container">
+                    <input type="text" id="urlInput" placeholder="https://example.com/login" spellcheck="false">
+                    <button class="primary-btn" onclick="scanUrl()">Analyze Now</button>
+                </div>
+
+                <!-- Results Display Area -->
                 <div id="resultArea" class="hidden">
-                    <div class="loader hidden" id="loader"></div>
-                    <div id="resultContent">
-                        <h3 id="predictionText">Safe</h3>
-                        <div class="score-bar">
-                            <div class="score-fill" id="scoreFill" style="width: 0%"></div>
+                    <div id="resultContent" class="result-display">
+                        <h3 id="predictionText">Analyzing...</h3>
+                        
+                        <div class="score-container">
+                            <div class="progress-track">
+                                <div id="scoreFill" class="progress-bar"></div>
+                            </div>
+                            <div class="score-label">Risk Probability: <span id="riskScore">0</span>%</div>
                         </div>
-                        <p>Risk Score: <span id="riskScore">0</span>%</p>
+
+                        <!-- Explainable AI Breakdown -->
+                        <div class="analysis-grid" id="analysisGrid">
+                            <!-- Populated by script.js -->
+                        </div>
                     </div>
                 </div>
             </div>
-        </main>
+        </section>
 
-        <footer>
-            <p>Powered by Advanced AI Security Engine</p>
-        </footer>
-    </div>
+        <!-- Threat Intelligence Cards -->
+        <section class="intel-section">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="glass-card">
+                    <h3>💡 Pro Tip</h3>
+                    <p class="muted" style="margin-top: 1rem;">Phishing URLs often use <b>hyphens</b> or <b>subdomains</b> to mimic legitimate brands (e.g., paypal-verify.com).</p>
+                </div>
+                <div class="glass-card">
+                    <h3>🛡️ Prevention</h3>
+                    <p class="muted" style="margin-top: 1rem;">Always check for the <b>primary domain</b>. Legitimate sites rarely use IP addresses for login pages.</p>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
